@@ -1,5 +1,8 @@
-import { useId, useState } from "react";
-import { ArrowRight, ArrowUpRight, Browser, ChatsCircle, CheckCircle, Code, Gauge, Lightning, LinkedinLogo, List, Monitor, PaperPlaneTilt, RocketLaunch, ShoppingCart, Stack, Target, X } from "@phosphor-icons/react";
+import { useCallback, useState } from "react";
+import { ArrowRight, ArrowUpRight, Browser, ChatsCircle, CheckCircle, Code, Gauge, Lightning, LinkedinLogo, List, Monitor, PaperPlaneTilt, RocketLaunch, ShoppingCart, Stack, Target, WhatsappLogo, X } from "@phosphor-icons/react";
+import { BrandMark, WelcomePreloader } from "./WelcomePreloader.jsx";
+
+const WHATSAPP_URL = `https://wa.me/918509529889?text=${encodeURIComponent("Hi Cyrus Web Services, I’d like to discuss a web project.")}`;
 
 const services = [
   { icon: Monitor, title: "Business Websites", copy: "Professional, conversion-focused websites that make your business look established." },
@@ -59,42 +62,10 @@ const packages = [
 ];
 
 function Logo() {
-  const id = useId();
-  const outerId = `${id}-outer`;
-  const sweepId = `${id}-sweep`;
-  const navyId = `${id}-navy`;
-  const clipId = `${id}-clip`;
-
   return (
     <a className="logo" href="#top" aria-label="Cyrus Web Services home">
       <span className="logo-mark" aria-hidden="true">
-        <svg viewBox="0 0 64 64" fill="none">
-          <defs>
-            <linearGradient id={outerId} x1="14" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#19A8FF" />
-              <stop offset="55%" stopColor="#0867F2" />
-              <stop offset="100%" stopColor="#1598FF" />
-            </linearGradient>
-            <linearGradient id={sweepId} x1="48" y1="10" x2="12" y2="52" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#22B2FF" />
-              <stop offset="60%" stopColor="#0867F2" />
-              <stop offset="100%" stopColor="#054ED1" />
-            </linearGradient>
-            <linearGradient id={navyId} x1="22" y1="42" x2="54" y2="48" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#07143B" />
-              <stop offset="100%" stopColor="#0B2D82" />
-            </linearGradient>
-            <clipPath id={clipId}>
-              <path d="M53.2 17.4 A24.5 24.5 0 1 0 53.2 46.6 L43.4 39.2 A12.2 12.2 0 1 1 43.4 24.8 Z" />
-            </clipPath>
-          </defs>
-          <g clipPath={`url(#${clipId})`}>
-            <rect x="4" y="4" width="56" height="56" fill={`url(#${outerId})`} />
-            <path d="M55 15 C42 5, 16 10, 11 32 C7 49, 20 58, 33 58 C18 53, 14 39, 18 26 C22 14, 38 11, 55 21 Z" fill={`url(#${sweepId})`} />
-            <path d="M21 44 C26 53, 41 53, 55 44 L45 36 C37 42, 27 42, 21 34 Z" fill={`url(#${navyId})`} />
-            <path d="M11 36 C12 52, 28 60, 48 52 C51 50, 54 48, 55 45 C42 53, 25 53, 17 41 Z" fill={`url(#${outerId})`} opacity="0.92" />
-          </g>
-        </svg>
+        <BrandMark />
       </span>
       <span>
         <strong>Cyrus Web Services</strong>
@@ -109,6 +80,8 @@ export function App() {
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  const [heroRevealed, setHeroRevealed] = useState(false);
+  const handleRevealStart = useCallback(() => setHeroRevealed(true), []);
   const closeMenu = () => setMenuOpen(false);
 
   async function handleSubmit(event) {
@@ -147,12 +120,13 @@ export function App() {
   }
 
   return (
-    <div className="site-shell" id="top">
+    <div className={heroRevealed ? "site-shell is-revealed" : "site-shell is-entering"} id="top">
+      <WelcomePreloader onRevealStart={handleRevealStart} />
       <header className="site-header">
         <div className="container nav-wrap">
           <Logo />
           <nav className={menuOpen ? "nav-links is-open" : "nav-links"} aria-label="Main navigation">
-            <a href="#work" onClick={closeMenu}>Work</a><a href="#services" onClick={closeMenu}>Services</a><a href="#process" onClick={closeMenu}>Process</a><a href="#packages" onClick={closeMenu}>Packages</a><a href="#about" onClick={closeMenu}>About</a><a className="button button-small" href="#contact" onClick={closeMenu}>Start a project</a>
+            <a href="#work" onClick={closeMenu}>Work</a><a href="#services" onClick={closeMenu}>Services</a><a href="#process" onClick={closeMenu}>Process</a><a href="#packages" onClick={closeMenu}>Packages</a><a href="#about" onClick={closeMenu}>About</a><a className="button button-small button-whatsapp" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" onClick={closeMenu}><WhatsappLogo size={17} weight="fill" /> WhatsApp</a><a className="button button-small" href="#contact" onClick={closeMenu}>Start a project</a>
           </nav>
           <button className="menu-button" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}>{menuOpen ? <X size={24} /> : <List size={26} />}</button>
         </div>
@@ -161,7 +135,7 @@ export function App() {
       <main>
         <section className="hero section-glow">
           <div className="container hero-grid">
-            <div className="hero-copy"><div className="eyebrow"><span /> Web development &amp; consultancy</div><h1>Digital experiences built for real <em>business growth</em></h1><p className="lead">Custom websites, online stores and web applications that help businesses stand out, reach the right audience and turn attention into action.</p><div className="hero-actions"><a className="button" href="#contact">Start a project <ArrowRight size={18} weight="bold" /></a><a className="button button-outline" href="#work">View our work</a></div></div>
+            <div className="hero-copy"><div className="eyebrow"><span /> Web development &amp; consultancy</div><h1>Digital experiences built for real <em>business growth</em></h1><p className="lead">Custom websites, online stores and web applications that help businesses stand out, reach the right audience and turn attention into action.</p><div className="hero-actions"><a className="button" href="#contact">Start a project <ArrowRight size={18} weight="bold" /></a><a className="button button-whatsapp" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><WhatsappLogo size={19} weight="fill" /> WhatsApp</a><a className="button button-outline" href="#work">View our work</a></div></div>
             <div className="hero-visual" aria-label="Responsive e-commerce website shown across laptop, tablet and mobile"><div className="hero-halo" /><img src="/assets/hero-devices.png" alt="Responsive outdoor e-commerce website displayed on multiple devices" /></div>
           </div>
           <div className="container value-strip" aria-label="Key benefits"><div><Lightning size={25} weight="duotone" /><span>Business-focused solutions</span></div><div><Stack size={25} weight="duotone" /><span>Clean, high-performing builds</span></div><div><Target size={25} weight="duotone" /><span>A clear, dependable process</span></div></div>
@@ -189,10 +163,12 @@ export function App() {
 
         <section className="section packages" id="packages"><div className="container"><div className="section-intro package-intro"><div><div className="kicker">Packages</div><h2>Simple starting points, tailored to your goals</h2></div><p>Every project is scoped around what your business actually needs. These packages make the first conversation easier.</p></div><div className="package-grid">{packages.map((item) => <article key={item.title}><span>{item.tag}</span><h3>{item.title}</h3><p>{item.copy}</p><a href="#contact">Get a tailored quote <ArrowRight size={18} weight="bold" /></a></article>)}</div></div></section>
 
-        <section className="contact" id="contact"><div className="container contact-grid"><div className="contact-copy"><div className="kicker light">Start your project</div><h2>Let’s build your next website</h2><p>Tell us what you are working on. We’ll help you turn the idea into a clear, high-quality web experience.</p><div className="contact-note"><CheckCircle size={20} weight="fill" /> Clear scope, honest guidance and a practical next step.</div></div><form className="contact-form" onSubmit={handleSubmit}>{sent ? <div className="success-state" role="status"><CheckCircle size={46} weight="duotone" /><h3>Project brief received</h3><p>Thanks—your enquiry has been sent to the Cyrus Web Services team. We’ll get back to you shortly.</p><button type="button" onClick={() => setSent(false)}>Send another</button></div> : <><div className="form-row"><label>Name<input required name="name" autoComplete="name" placeholder="Your name" /></label><label>Email<input required type="email" name="email" autoComplete="email" placeholder="you@company.com" /></label></div><label>What do you need?<select name="service" defaultValue=""><option value="" disabled>Select a service</option><option>Business website</option><option>E-commerce store</option><option>Custom web app</option><option>Website redesign</option><option>Performance & SEO</option></select></label><label>Project details<textarea required name="details" rows="4" placeholder="Tell us about your business, goals and timeline" /></label>{error ? <p className="form-error" role="alert">{error}</p> : null}<button className="button button-light" type="submit" disabled={sending}>{sending ? "Sending brief..." : <>Send project brief <PaperPlaneTilt size={19} weight="bold" /></>}</button></>}</form></div></section>
+        <section className="contact" id="contact"><div className="container contact-grid"><div className="contact-copy"><div className="kicker light">Start your project</div><h2>Let’s build your next website</h2><p>Tell us what you are working on. We’ll help you turn the idea into a clear, high-quality web experience.</p><div className="contact-note"><CheckCircle size={20} weight="fill" /> Clear scope, honest guidance and a practical next step.</div><a className="whatsapp-contact-cta" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><WhatsappLogo size={20} weight="fill" /> Chat on WhatsApp</a></div><form className="contact-form" onSubmit={handleSubmit}>{sent ? <div className="success-state" role="status"><CheckCircle size={46} weight="duotone" /><h3>Project brief received</h3><p>Thanks—your enquiry has been sent to the Cyrus Web Services team. We’ll get back to you shortly.</p><button type="button" onClick={() => setSent(false)}>Send another</button></div> : <><div className="form-row"><label>Name<input required name="name" autoComplete="name" placeholder="Your name" /></label><label>Email<input required type="email" name="email" autoComplete="email" placeholder="you@company.com" /></label></div><label>What do you need?<select name="service" defaultValue=""><option value="" disabled>Select a service</option><option>Business website</option><option>E-commerce store</option><option>Custom web app</option><option>Website redesign</option><option>Performance & SEO</option></select></label><label>Project details<textarea required name="details" rows="4" placeholder="Tell us about your business, goals and timeline" /></label>{error ? <p className="form-error" role="alert">{error}</p> : null}<button className="button button-light" type="submit" disabled={sending}>{sending ? "Sending brief..." : <>Send project brief <PaperPlaneTilt size={19} weight="bold" /></>}</button></>}</form></div></section>
       </main>
 
-      <footer><div className="container footer-wrap"><Logo /><p>Premium websites and web solutions for growing businesses · cyruswebservices.com</p><div className="footer-actions"><a className="footer-social" href="https://www.linkedin.com/in/sumangaldey0901/" target="_blank" rel="noopener noreferrer"><LinkedinLogo size={18} weight="fill" /> LinkedIn</a><a href="#top">Back to top <ArrowUpRight size={17} /></a></div></div></footer>
+      <footer><div className="container footer-wrap"><Logo /><p>Premium websites and web solutions for growing businesses · cyruswebservices.com</p><div className="footer-actions"><a className="footer-whatsapp" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><WhatsappLogo size={18} weight="fill" /> WhatsApp</a><a className="footer-social" href="https://www.linkedin.com/in/sumangaldey0901/" target="_blank" rel="noopener noreferrer"><LinkedinLogo size={18} weight="fill" /> LinkedIn</a><a href="#top">Back to top <ArrowUpRight size={17} /></a></div></div></footer>
+
+      <a className="whatsapp-float" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Chat with Cyrus Web Services on WhatsApp"><span className="whatsapp-badge" aria-hidden="true"><WhatsappLogo size={21} weight="fill" /></span><span className="whatsapp-float-label">Chat on WhatsApp</span></a>
     </div>
   );
 }
