@@ -92,7 +92,7 @@ export async function sendContactEmail({ name, email, service, details }) {
   const cleanService = service || "General enquiry";
 
   const text = [
-    "New portfolio project enquiry",
+    "New project enquiry — Cyrus Web Services (cyruswebservices.com)",
     "",
     `Name: ${name}`,
     `Email: ${email}`,
@@ -104,7 +104,7 @@ export async function sendContactEmail({ name, email, service, details }) {
 
   const html = `
     <div style="font-family: Arial, sans-serif; color: #07143b; line-height: 1.6; max-width: 600px;">
-      <h2 style="margin: 0 0 16px; color: #0867f2;">New Portfolio Project Enquiry</h2>
+      <h2 style="margin: 0 0 16px; color: #0867f2;">New Project Enquiry — Cyrus Web Services</h2>
       <table style="width: 100%; border-collapse: collapse; margin-bottom: 18px;">
         <tr><td style="padding: 8px 0; font-weight: bold; width: 110px;">Name:</td><td style="padding: 8px 0;">${escapeHtml(name)}</td></tr>
         <tr><td style="padding: 8px 0; font-weight: bold;">Email:</td><td style="padding: 8px 0;"><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td></tr>
@@ -114,6 +114,7 @@ export async function sendContactEmail({ name, email, service, details }) {
         <div style="font-size: 12px; font-weight: bold; text-transform: uppercase; color: #43516d; margin-bottom: 6px;">Project details</div>
         <div style="white-space: pre-wrap;">${escapeHtml(details)}</div>
       </div>
+      <p style="margin: 16px 0 0; font-size: 12px; color: #66738b;">Submitted via cyruswebservices.com</p>
     </div>
   `;
 
@@ -121,7 +122,7 @@ export async function sendContactEmail({ name, email, service, details }) {
     from: fromAddress,
     to: adminEmail,
     replyTo: `${name.replace(/[\r\n"]/g, "")} <${email}>`,
-    subject: `Portfolio Enquiry: ${cleanService} — ${name.replace(/[\r\n]/g, " ")}`,
+    subject: `Cyrus Web Services Enquiry: ${cleanService} — ${name.replace(/[\r\n]/g, " ")}`,
     text,
     html,
   });

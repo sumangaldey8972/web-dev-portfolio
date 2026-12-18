@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="cws-outer" x1="14" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#19A8FF" />
+      <stop offset="55%" stop-color="#0867F2" />
+      <stop offset="100%" stop-color="#1598FF" />
+    </linearGradient>
+    <linearGradient id="cws-sweep" x1="48" y1="10" x2="12" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22B2FF" />
+      <stop offset="60%" stop-color="#0867F2" />
+      <stop offset="100%" stop-color="#054ED1" />
+    </linearGradient>
+    <linearGradient id="cws-navy" x1="22" y1="42" x2="54" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#07143B" />
+      <stop offset="100%" stop-color="#0B2D82" />
+    </linearGradient>
+    <clipPath id="cws-c-clip">
+      <path d="M53.2 17.4 A24.5 24.5 0 1 0 53.2 46.6 L43.4 39.2 A12.2 12.2 0 1 1 43.4 24.8 Z" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#cws-c-clip)">
+    <rect x="4" y="4" width="56" height="56" fill="url(#cws-outer)" />
+    <path d="M55 15 C42 5, 16 10, 11 32 C7 49, 20 58, 33 58 C18 53, 14 39, 18 26 C22 14, 38 11, 55 21 Z" fill="url(#cws-sweep)" />
+    <path d="M21 44 C26 53, 41 53, 55 44 L45 36 C37 42, 27 42, 21 34 Z" fill="url(#cws-navy)" />
+    <path d="M11 36 C12 52, 28 60, 48 52 C51 50, 54 48, 55 45 C42 53, 25 53, 17 41 Z" fill="url(#cws-outer)" opacity="0.92" />
+  </g>
+</svg>
